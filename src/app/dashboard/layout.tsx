@@ -17,11 +17,15 @@ export default async function DashboardLayout({
 
   const { fullName, role } = session.user;
 
+  if (role?.toLowerCase() === "manajer") {
+    return children;
+  }
+
   const avatarInitials = (fullName ?? "AP")
     .trim()
     .split(/\s+/)
     .filter(Boolean)
-    .map((w) => w[0])
+    .map((word) => word[0])
     .join("")
     .slice(0, 2)
     .toUpperCase();
